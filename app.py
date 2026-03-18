@@ -1,11 +1,12 @@
-from flask import Flask
+from flask import Flask, render_template
+import data_storage
 
 app = Flask(__name__)
 
-
 @app.route('/')
-def hello_world():
-    return 'Hello, World!'
+def index():
+    blog_entries = data_storage.load_blog_entries()
+    return render_template("index.html", blog_entries=blog_entries)
 
 
 if __name__ == '__main__':
