@@ -16,6 +16,9 @@ h1 {
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
 .post h2 {
@@ -24,6 +27,14 @@ h1 {
 
 .post p {
     margin: 10px 0;
+}
+
+.post button {
+    height: fit-content;
+}
+
+.post_information {
+    flex: 1;
 }
 
 .container {
@@ -86,4 +97,20 @@ textarea {
     box-sizing: border-box;
     /*resize: vertical;     Nutzer kann Höhe selbst anpassen */
     font-family: Arial, sans-serif;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;   /* entfernt Unterstreichung */
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3;
 }

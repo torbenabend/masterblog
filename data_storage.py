@@ -1,9 +1,5 @@
 import json
-from gc import freeze
-from sys import maxsize
 from typing import TypedDict
-
-from matplotlib.style.core import available
 
 DATA_FILENAME = "data/blog_data.json"
 
@@ -33,6 +29,14 @@ def save_blog_entries(blog_entries: list[BlogEntries]):
     json_str = json.dumps(blog_entries)
     with open(DATA_FILENAME, "w", encoding="UTF-8") as data:
         data.write(json_str)
+
+
+def delete_blog_entry(entry_id: int):
+    blog_entries = load_blog_entries()
+    blog_entries = [
+        entry for entry in blog_entries if entry.get("id") != entry_id
+    ]
+    save_blog_entries(blog_entries)
 
 
 def get_new_id(blog_entries: list[BlogEntries]) -> int:
