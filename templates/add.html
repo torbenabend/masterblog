@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Flask Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="add">
+    <div class="container">
+        <h1>Add new blog entry</h1>
+        <form method="POST">
+            <label for="fauthor">Author</label><br>
+            <input type="text" id="fauthor" name="fauthor" required><br>
+
+            <label for="ftitle">Title</label><br>
+            <input type="text" id="ftitle" name="ftitle" required><br>
+
+            <label for="fcontent">Content</label><br>
+            <textarea id="fcontent" name="fcontent" rows="6" required></textarea><br>
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>
+</html>
